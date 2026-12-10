@@ -9,8 +9,9 @@ LINE = "Your session has expired. Please log in again \u2014 the 3 hours you jus
 
 def main():
     # Write exactly one line: strip any accidental trailing whitespace
-    # so the output is always a single 128-character line, then a newline.
-    line = LINE.rstrip()
+    # and collapse any stray newline, so the output is always a single
+    # 128-character line, then a newline.
+    line = LINE.rstrip().replace("\n", " ")
     try:
         out_dir = "/output"
         os.makedirs(out_dir, exist_ok=True)
