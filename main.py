@@ -8,6 +8,9 @@ import os
 LINE = "Your session has expired. Please log in again \u2014 the 3 hours you just typed have left, taken the autosave, and changed the locks."
 
 def main():
+    # Write exactly one line: strip any accidental trailing whitespace
+    # so the output is always a single 128-character line, then a newline.
+    line = LINE.rstrip()
     try:
         out_dir = "/output"
         os.makedirs(out_dir, exist_ok=True)
@@ -17,8 +20,8 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    print(LINE)
+        f.write(line + "\n")
+    print(line)
 
 if __name__ == "__main__":
     main()
